@@ -61,15 +61,17 @@ export default function Analysis() {
 
         {!checked ? null : insight ? (
           <>
-            {/* 건수는 문장 대신 숫자 카드로 — 한눈에 규모가 보이게 */}
+            {/* 건수는 문장 대신 숫자 카드로 — 한눈에 규모가 보이게.
+                based_on_count = 지금까지 쌓인 답변 못한 질문 전체, new_since_last_count = 이번 분석에서 LLM에 넣은 수
+                (analysis_service._save_insight). 처음엔 "분석한 질문"/"새로 추가"로 잘못 붙였다가 12-10 바로잡음. */}}
             <div className="mini-stats">
               <div className="mini-stat">
                 <div className="mini-stat-value">{insight.content.based_on_count}</div>
-                <div className="mini-stat-label">분석한 질문</div>
+                <div className="mini-stat-label">답변 못한 질문 (누적)</div>
               </div>
               <div className="mini-stat">
                 <div className="mini-stat-value">{insight.content.new_since_last_count}</div>
-                <div className="mini-stat-label">지난 분석 뒤 새로 추가</div>
+                <div className="mini-stat-label">이번에 분석한 질문</div>
               </div>
               <div className={`mini-stat ${remaining > 0 ? "mini-stat-warn" : ""}`}>
                 <div className="mini-stat-value">{remaining}</div>
