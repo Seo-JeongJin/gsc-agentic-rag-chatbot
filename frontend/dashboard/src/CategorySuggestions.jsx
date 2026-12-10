@@ -51,52 +51,54 @@ export default function CategorySuggestions() {
   };
 
   return (
-    <div className="insight-section">
-      <button className="btn" onClick={handleAnalyze} disabled={loading}>
-        {loading ? "확인 중..." : "카테고리 제안 확인하기"}
-      </button>
-      {resultMessage && <p className="insight-meta">{resultMessage}</p>}
+    <section className="card">
+      <header className="card-header">
+        <div>
+          <h2 className="card-title">
+            새 카테고리 제안
+            {pending?.length > 0 && <span className="count-badge">{pending.length}</span>}
+          </h2>
+          <p className="card-desc">"기타"로 분류된 질문에서 반복되는 주제를 찾아 새 카테고리를 제안합니다. 승인해야만 반영됩니다.</p>
+        </div>
+        <button className="btn" onClick={handleAnalyze} disabled={loading}>
+          {loading ? "확인 중..." : "제안 확인하기"}
+        </button>
+      </header>
 
-      <div style={{ marginTop: 16 }}>
-        {pending === null ? null : pending.length === 0 ? (
-          <p className="muted">대기 중인 제안 없음</p>
-        ) : (
-          pending.map((p) => (
-            <div
-              key={p.id}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 16,
-                padding: "14px 0",
-                borderBottom: "1px solid var(--color-border)",
-              }}
-            >
-              <div>
-                <strong>{p.proposed_name}</strong>
-                <div className="muted" style={{ fontSize: 12.5, marginTop: 4 }}>
-                  관련 질문 {p.related_question_count}건 — {p.sample_questions?.reason}
+      {resultMessage && <p className="callout">{resultMessage}</p>}
+
+      {pending === null ? null : pending.length === 0 ? (
+        <p className="muted">대기 중인 제안이 없습니다.</p>
+      ) : (
+        <div className="proposal-list">
+          {pending.map((p) => (
+            <div key={p.id} className="proposal">
+              <div className="proposal-body">
+                <div className="proposal-name">
+                  {p.proposed_name}
+                  <span className="muted proposal-count">관련 질문 {p.related_question_count}건</span>
                 </div>
+                {p.sample_questions?.reason && <p className="proposal-reason">{p.sample_questions.reason}</p>}
                 {p.sample_questions?.questions?.length > 0 && (
-                  <ul style={{ fontSize: 12.5, color: "var(--color-muted)", margin: "6px 0 0", paddingLeft: 18 }}>
+                  <ul className="proposal-samples">
                     {p.sample_questions.questions.slice(0, 3).map((q, i) => (
                       <li key={i}>{q}</li>
                     ))}
                   </ul>
                 )}
               </div>
-              <div style={{ flexShrink: 0 }}>
+              <div className="proposal-actions">
                 <button className="btn btn-primary" onClick={() => handleApprove(p.id)}>
                   승인
                 </button>
-                <button className="btn" onClick={() => handleReject(p.id)} style={{ marginLeft: 8 }}>
+                <button className="btn" onClick={() => handleReject(p.id)}>
                   거절
                 </button>
               </div>
             </div>
-          ))
-        )}
-      </div>
-    </div>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
